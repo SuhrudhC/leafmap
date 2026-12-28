@@ -8141,6 +8141,10 @@ def create_legend(
             )
         )
 
+    # Copy the style, so that this legend does not change the caller's dictionary
+    # or the default that is shared with later legends
+    style = dict(style or {})
+
     if position == "bottomright":
         if "bottom" not in style:
             style["bottom"] = "20px"
@@ -8232,9 +8236,7 @@ def create_legend(
                 content.append(line)
             elif index == 22:
                 for index, key in enumerate(labels):
-                    color = colors[index]
-                    if not color.startswith("#"):
-                        color = "#" + color
+                    color = check_color(colors[index])
                     item = "                    <li><span style='background:{};opacity:{};'></span>{}</li>\n".format(
                         color, opacity, key
                     )
